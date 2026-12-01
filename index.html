@@ -6,21 +6,24 @@
     <title>Cyber Sentinel AI</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #070709;
-            --surface: #0e0e12;
-            --surface-2: #14141a;
-            --border: #23232d;
-            --border-hover: #363646;
-            --text: #f4f4f5;
-            --muted: #8b8b9e;
-            --subtle: #525262;
+            --bg: #080914;
+            --surface: rgba(17, 20, 38, 0.78);
+            --surface-solid: #121528;
+            --surface-2: rgba(26, 31, 58, 0.75);
+            --border: rgba(139, 92, 246, 0.22);
+            --border-hover: rgba(56, 189, 248, 0.5);
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --subtle: #64748b;
+            --cyan: #22d3ee;
+            --violet: #a855f7;
+            --pink: #ec4899;
             --safe: #10b981;
             --warn: #f59e0b;
-            --danger: #ef4444;
-            --accent: #ffffff;
+            --danger: #f43f5e;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,11 +31,34 @@
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-            background-size: 24px 24px;
             color: var(--text);
             min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
             -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Colorful Aurora Orbs */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 460px;
+            height: 460px;
+            border-radius: 50%;
+            filter: blur(130px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+        body::before {
+            top: -120px;
+            left: -100px;
+            background: radial-gradient(circle, #06b6d4, #6366f1);
+        }
+        body::after {
+            bottom: -140px;
+            right: -100px;
+            background: radial-gradient(circle, #ec4899, #8b5cf6);
         }
 
         .mono { font-family: 'JetBrains Mono', monospace; }
@@ -42,9 +68,9 @@
             position: sticky;
             top: 0;
             z-index: 50;
-            background: rgba(7, 7, 9, 0.82);
-            backdrop-filter: blur(14px);
-            border-bottom: 1px solid var(--border);
+            background: rgba(8, 9, 20, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(139, 92, 246, 0.2);
         }
         .hdr-inner {
             max-width: 1120px;
@@ -62,31 +88,39 @@
             min-width: 0;
         }
         .brand-mark {
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
-            background: #14141a;
-            border: 1px solid var(--border-hover);
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(168, 85, 247, 0.28));
+            border: 1px solid rgba(34, 211, 238, 0.45);
+            box-shadow: 0 0 18px rgba(34, 211, 238, 0.2);
             display: grid;
             place-items: center;
             flex-shrink: 0;
         }
         .brand-name {
-            font-size: 14px;
-            font-weight: 600;
+            font-size: 15px;
+            font-weight: 800;
             letter-spacing: -0.02em;
             display: flex;
             align-items: center;
             gap: 8px;
             white-space: nowrap;
         }
+        .grad-title {
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
         .ver-tag {
             font-size: 10px;
-            color: var(--muted);
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            padding: 2px 6px;
-            border-radius: 5px;
+            font-weight: 600;
+            color: #67e8f9;
+            background: rgba(6, 182, 212, 0.16);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            padding: 2px 7px;
+            border-radius: 6px;
         }
         .brand-sub {
             font-size: 11px;
@@ -106,29 +140,39 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            padding: 6px 11px;
+            padding: 6px 12px;
             border-radius: 999px;
             font-size: 11px;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--text);
+            font-weight: 600;
+            border: 1px solid rgba(34, 211, 238, 0.4);
+            background: rgba(34, 211, 238, 0.12);
+            color: #67e8f9;
             cursor: pointer;
-            transition: border-color 0.2s, background 0.2s;
+            transition: all 0.2s;
             -webkit-tap-highlight-color: transparent;
         }
-        .pill:hover { border-color: var(--border-hover); background: var(--surface-2); }
-        .pill.static { cursor: default; }
-        .dot {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--safe);
-            box-shadow: 0 0 8px var(--safe);
+        .pill:hover {
+            background: rgba(34, 211, 238, 0.22);
+            box-shadow: 0 0 14px rgba(34, 211, 238, 0.25);
         }
-        .dot.off { background: var(--subtle); box-shadow: none; }
+        .pill.live {
+            cursor: default;
+            border-color: rgba(16, 185, 129, 0.4);
+            background: rgba(16, 185, 129, 0.12);
+            color: #6ee7b7;
+        }
+        .pill.live:hover { box-shadow: none; background: rgba(16, 185, 129, 0.12); }
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #22d3ee;
+            box-shadow: 0 0 8px #22d3ee;
+        }
+        .dot.green { background: #10b981; box-shadow: 0 0 8px #10b981; }
+        .dot.off { background: #64748b; box-shadow: none; }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-        .pulse { animation: blink 1.8s infinite; }
+        .pulse { animation: blink 1.6s infinite; }
 
         /* ===== LAYOUT ===== */
         main {
@@ -158,14 +202,17 @@
             .scan-grid { grid-template-columns: 1.25fr 0.75fr; }
         }
 
-        /* ===== CARDS ===== */
+        /* ===== GLASS CARDS ===== */
         .card {
             background: var(--surface);
+            backdrop-filter: blur(16px);
             border: 1px solid var(--border);
-            border-radius: 14px;
+            border-radius: 16px;
             padding: 18px;
-            transition: border-color 0.2s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
+
+        /* Colorful Metric Cards */
         .metric-card {
             display: flex;
             align-items: center;
@@ -174,38 +221,48 @@
             width: 100%;
             text-align: left;
             background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 14px 16px;
+            backdrop-filter: blur(14px);
+            border-radius: 16px;
+            padding: 15px 16px;
             color: inherit;
             cursor: pointer;
-            transition: border-color 0.2s, transform 0.15s;
+            transition: transform 0.18s, box-shadow 0.2s, border-color 0.2s;
             -webkit-tap-highlight-color: transparent;
         }
-        .metric-card:hover { border-color: var(--border-hover); }
-        .metric-card:active { transform: scale(0.985); }
+        .metric-card:active { transform: scale(0.98); }
+
+        .m-cyan { border: 1px solid rgba(34, 211, 238, 0.3); }
+        .m-cyan:hover { border-color: #22d3ee; box-shadow: 0 6px 24px rgba(34, 211, 238, 0.15); }
+        .m-cyan .metric-ico { background: linear-gradient(135deg, rgba(6, 182, 212, 0.25), rgba(59, 130, 246, 0.25)); border: 1px solid rgba(34, 211, 238, 0.4); }
+
+        .m-purple { border: 1px solid rgba(168, 85, 247, 0.32); }
+        .m-purple:hover { border-color: #c084fc; box-shadow: 0 6px 24px rgba(168, 85, 247, 0.18); }
+        .m-purple .metric-ico { background: linear-gradient(135deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25)); border: 1px solid rgba(192, 132, 252, 0.4); }
+
+        .m-amber { border: 1px solid rgba(251, 146, 60, 0.32); }
+        .m-amber:hover { border-color: #fb923c; box-shadow: 0 6px 24px rgba(251, 146, 60, 0.16); }
+        .m-amber .metric-ico { background: linear-gradient(135deg, rgba(245, 158, 11, 0.25), rgba(244, 63, 94, 0.22)); border: 1px solid rgba(251, 146, 60, 0.4); }
+
         .metric-label {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
             color: var(--muted);
-            font-weight: 600;
+            font-weight: 700;
         }
         .metric-val {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
             margin-top: 4px;
         }
         .metric-ico {
-            width: 36px;
-            height: 36px;
-            border-radius: 9px;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
             display: grid;
             place-items: center;
-            color: var(--muted);
+            font-size: 19px;
             flex-shrink: 0;
         }
 
@@ -218,9 +275,9 @@
             margin-bottom: 6px;
         }
         .card-title {
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: -0.01em;
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
         }
         .card-desc {
             font-size: 12px;
@@ -228,27 +285,28 @@
             margin-bottom: 12px;
         }
 
-        .textarea-wrap {
-            position: relative;
-        }
+        .textarea-wrap { position: relative; }
         textarea {
             width: 100%;
-            min-height: 148px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 11px;
+            min-height: 145px;
+            background: rgba(9, 11, 24, 0.85);
+            border: 1px solid rgba(99, 102, 241, 0.32);
+            border-radius: 12px;
             padding: 14px;
             padding-right: 42px;
-            color: var(--text);
+            color: #f1f5f9;
             font-family: 'JetBrains Mono', monospace;
             font-size: 13px;
             line-height: 1.55;
             resize: vertical;
             outline: none;
-            transition: border-color 0.2s;
+            transition: border-color 0.2s, box-shadow 0.2s;
         }
         textarea::placeholder { color: var(--subtle); }
-        textarea:focus { border-color: #52526b; }
+        textarea:focus {
+            border-color: #22d3ee;
+            box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.14);
+        }
 
         .clear-input-btn {
             position: absolute;
@@ -256,18 +314,19 @@
             right: 10px;
             width: 28px;
             height: 28px;
-            border-radius: 7px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--muted);
+            border-radius: 8px;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            background: rgba(244, 63, 94, 0.15);
+            color: #fda4af;
             cursor: pointer;
             display: none;
             place-items: center;
-            font-size: 13px;
-            transition: color 0.15s, border-color 0.15s;
+            font-size: 12px;
+            font-weight: 700;
+            transition: all 0.15s;
         }
         .clear-input-btn.visible { display: grid; }
-        .clear-input-btn:hover { color: var(--text); border-color: var(--border-hover); }
+        .clear-input-btn:hover { background: rgba(244, 63, 94, 0.28); color: #fff; }
 
         .samples-row {
             display: flex;
@@ -280,25 +339,35 @@
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--subtle);
-            font-weight: 600;
-            margin-right: 4px;
+            color: var(--muted);
+            font-weight: 700;
+            margin-right: 2px;
         }
         .chip {
-            padding: 6px 11px;
-            border-radius: 8px;
+            padding: 6px 12px;
+            border-radius: 9px;
             font-size: 11px;
-            font-weight: 500;
-            background: var(--surface-2);
-            border: 1px solid var(--border);
-            color: #d4d4d8;
+            font-weight: 600;
             cursor: pointer;
-            transition: border-color 0.15s, background 0.15s;
+            transition: transform 0.12s, filter 0.15s;
         }
-        .chip:hover { border-color: var(--border-hover); background: #1b1b24; }
-        .chip.danger:hover { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
-        .chip.warn:hover { border-color: rgba(245, 158, 11, 0.5); color: #fcd34d; }
-        .chip.safe:hover { border-color: rgba(16, 185, 129, 0.5); color: #6ee7b7; }
+        .chip:hover { filter: brightness(1.15); }
+        .chip:active { transform: scale(0.96); }
+        .chip.danger {
+            background: rgba(244, 63, 94, 0.14);
+            border: 1px solid rgba(244, 63, 94, 0.4);
+            color: #fda4af;
+        }
+        .chip.warn {
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+            color: #fcd34d;
+        }
+        .chip.safe {
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #6ee7b7;
+        }
 
         .action-row {
             display: flex;
@@ -307,32 +376,40 @@
         }
         .btn-primary {
             flex: 1;
-            padding: 12px 16px;
-            border-radius: 10px;
+            padding: 13px 16px;
+            border-radius: 12px;
             border: none;
-            background: var(--accent);
-            color: #09090b;
+            background: linear-gradient(135deg, #06b6d4 0%, #6366f1 50%, #ec4899 100%);
+            background-size: 160% 160%;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.35);
+            transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+        }
+        .btn-primary:hover {
+            box-shadow: 0 8px 26px rgba(236, 72, 153, 0.4);
+        }
+        .btn-primary:active { transform: scale(0.985); }
+        .btn-primary:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .btn-ghost {
+            padding: 13px 18px;
+            border-radius: 12px;
+            border: 1px solid rgba(148, 163, 184, 0.28);
+            background: rgba(30, 41, 59, 0.55);
+            color: #cbd5e1;
             font-size: 13px;
             font-weight: 600;
             cursor: pointer;
-            transition: opacity 0.15s, transform 0.1s;
+            transition: all 0.15s;
         }
-        .btn-primary:hover { opacity: 0.9; }
-        .btn-primary:active { transform: scale(0.99); }
-        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
-
-        .btn-ghost {
-            padding: 12px 16px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--muted);
-            font-size: 13px;
-            font-weight: 500;
-            cursor: pointer;
-            transition: color 0.15s, border-color 0.15s;
+        .btn-ghost:hover {
+            border-color: rgba(244, 63, 94, 0.5);
+            color: #fda4af;
+            background: rgba(244, 63, 94, 0.1);
         }
-        .btn-ghost:hover { color: var(--text); border-color: var(--border-hover); }
 
         /* ===== THREAT GAUGE PANEL ===== */
         .gauge-box {
@@ -340,55 +417,57 @@
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            padding: 14px 0 10px;
+            padding: 14px 0 8px;
             position: relative;
         }
-        .gauge-svg { width: 148px; height: 148px; transform: rotate(-90deg); }
-        .gauge-bg { fill: none; stroke: #1c1c24; stroke-width: 10; }
+        .gauge-svg { width: 150px; height: 150px; transform: rotate(-90deg); }
+        .gauge-bg { fill: none; stroke: rgba(30, 41, 59, 0.85); stroke-width: 11; }
         .gauge-fill {
             fill: none;
-            stroke: var(--subtle);
-            stroke-width: 10;
+            stroke: url(#gradIdle);
+            stroke-width: 11;
             stroke-linecap: round;
             stroke-dasharray: 377;
             stroke-dashoffset: 377;
-            transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.3s ease;
+            transition: stroke-dashoffset 0.65s cubic-bezier(0.22, 1, 0.36, 1);
         }
         .gauge-center {
             position: absolute;
             text-align: center;
         }
         .gauge-score {
-            font-size: 32px;
-            font-weight: 700;
+            font-size: 34px;
+            font-weight: 800;
             line-height: 1;
-            letter-spacing: -0.03em;
+            background: linear-gradient(180deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .gauge-max { font-size: 11px; color: var(--muted); margin-top: 4px; }
+        .gauge-max { font-size: 10px; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
         .status-badge {
             font-size: 10px;
-            font-weight: 600;
-            padding: 3px 9px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 7px;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            background: rgba(30, 41, 59, 0.7);
             color: var(--muted);
             letter-spacing: 0.04em;
         }
         .info-block {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 11px 12px;
+            background: rgba(9, 11, 24, 0.75);
+            border: 1px solid rgba(99, 102, 241, 0.22);
+            border-radius: 12px;
+            padding: 11px 13px;
             margin-top: 10px;
         }
         .info-block-label {
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.07em;
-            color: var(--subtle);
-            font-weight: 600;
+            color: #a5b4fc;
+            font-weight: 700;
             margin-bottom: 5px;
         }
         .flags-wrap {
@@ -400,11 +479,12 @@
         }
         .flag-tag {
             font-size: 10px;
-            padding: 3px 8px;
+            font-weight: 600;
+            padding: 3px 9px;
             border-radius: 6px;
-            background: var(--surface-2);
-            border: 1px solid var(--border-hover);
-            color: #e4e4e7;
+            background: linear-gradient(135deg, rgba(34, 211, 238, 0.16), rgba(168, 85, 247, 0.18));
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            color: #67e8f9;
         }
 
         /* ===== LOGS TABLE ===== */
@@ -412,35 +492,39 @@
         table { width: 100%; border-collapse: collapse; font-size: 12px; }
         th {
             text-align: left;
-            padding: 10px 10px;
+            padding: 10px;
             font-size: 10px;
             text-transform: uppercase;
             letter-spacing: 0.08em;
-            color: var(--subtle);
-            border-bottom: 1px solid var(--border);
+            color: #a5b4fc;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.25);
         }
         td {
             padding: 11px 10px;
-            border-bottom: 1px solid rgba(35, 35, 45, 0.55);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.35);
             vertical-align: middle;
         }
         tr:last-child td { border-bottom: none; }
-        tr:hover td { background: rgba(255, 255, 255, 0.015); }
+        tr:hover td { background: rgba(99, 102, 241, 0.06); }
 
         .btn-sm {
-            padding: 6px 11px;
-            border-radius: 8px;
+            padding: 7px 12px;
+            border-radius: 9px;
             font-size: 11px;
-            font-weight: 500;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--text);
+            font-weight: 600;
+            border: 1px solid rgba(34, 211, 238, 0.35);
+            background: rgba(34, 211, 238, 0.12);
+            color: #67e8f9;
             cursor: pointer;
-            transition: border-color 0.15s;
+            transition: all 0.15s;
         }
-        .btn-sm:hover { border-color: var(--border-hover); }
-        .btn-sm.danger { color: #fca5a5; }
-        .btn-sm.danger:hover { border-color: rgba(239, 68, 68, 0.45); background: rgba(239, 68, 68, 0.08); }
+        .btn-sm:hover { background: rgba(34, 211, 238, 0.22); }
+        .btn-sm.danger {
+            border-color: rgba(244, 63, 94, 0.38);
+            background: rgba(244, 63, 94, 0.12);
+            color: #fda4af;
+        }
+        .btn-sm.danger:hover { background: rgba(244, 63, 94, 0.24); }
 
         /* ===== MODAL ===== */
         #infoModal { display: none; }
@@ -452,13 +536,14 @@
             align-items: center;
             justify-content: center;
             padding: 16px;
-            background: rgba(0, 0, 0, 0.72);
-            backdrop-filter: blur(6px);
+            background: rgba(4, 5, 14, 0.78);
+            backdrop-filter: blur(8px);
         }
         .modal-box {
-            background: var(--surface);
-            border: 1px solid var(--border-hover);
-            border-radius: 16px;
+            background: var(--surface-solid);
+            border: 1px solid rgba(168, 85, 247, 0.4);
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+            border-radius: 18px;
             padding: 22px;
             max-width: 390px;
             width: 100%;
@@ -468,15 +553,15 @@
             position: absolute;
             top: 14px;
             right: 14px;
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            background: var(--surface-2);
-            color: var(--muted);
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            border: 1px solid rgba(148, 163, 184, 0.25);
+            background: rgba(30, 41, 59, 0.8);
+            color: #cbd5e1;
             cursor: pointer;
         }
-        .modal-close:hover { color: var(--text); }
+        .modal-close:hover { color: #fff; }
 
         footer {
             text-align: center;
@@ -492,14 +577,20 @@
     <div class="hdr-inner">
         <div class="brand">
             <div class="brand-mark">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f4f4f5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="url(#logoGrad)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#22d3ee"/>
+                            <stop offset="100%" stop-color="#e879f9"/>
+                        </linearGradient>
+                    </defs>
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
                 </svg>
             </div>
             <div style="min-width:0;">
                 <div class="brand-name">
-                    <span>Cyber Sentinel</span>
-                    <span class="ver-tag mono">v1.2</span>
+                    <span class="grad-title">Cyber Sentinel</span>
+                    <span class="ver-tag mono">v1.2 AI</span>
                 </div>
                 <div class="brand-sub">Heuristic &amp; ML Defense Engine</div>
             </div>
@@ -509,8 +600,8 @@
                 <span id="autoDot" class="dot pulse"></span>
                 <span id="autoLabel">Auto: ON</span>
             </button>
-            <span class="pill static mono">
-                <span class="dot"></span>
+            <span class="pill live mono">
+                <span class="dot green"></span>
                 <span>Live</span>
             </span>
         </div>
@@ -518,23 +609,23 @@
 </header>
 
 <main>
-    <!-- METRICS -->
+    <!-- COLORFUL METRICS -->
     <section class="metrics-grid">
-        <button type="button" class="metric-card" onclick="showInfo('detection')">
+        <button type="button" class="metric-card m-cyan" onclick="showInfo('detection')">
             <div>
                 <div class="metric-label">Detection Logic</div>
                 <div class="metric-val">Heuristic + NLP</div>
             </div>
             <div class="metric-ico">⚡</div>
         </button>
-        <button type="button" class="metric-card" onclick="showInfo('scope')">
+        <button type="button" class="metric-card m-purple" onclick="showInfo('scope')">
             <div>
                 <div class="metric-label">Target Scope</div>
                 <div class="metric-val">SMS · URLs · Clipboard</div>
             </div>
             <div class="metric-ico">🌐</div>
         </button>
-        <button type="button" class="metric-card" onclick="showInfo('storage')">
+        <button type="button" class="metric-card m-amber" onclick="showInfo('storage')">
             <div>
                 <div class="metric-label">Storage Audit</div>
                 <div class="metric-val">SQLite Engine</div>
@@ -548,9 +639,9 @@
         <div class="card">
             <div class="card-head">
                 <span class="card-title">Inspect Payload / Message</span>
-                <span id="monitorBadge" class="status-badge mono" style="color:#6ee7b7;border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);">MONITORING</span>
+                <span id="monitorBadge" class="status-badge mono" style="color:#67e8f9;border-color:rgba(34,211,238,0.4);background:rgba(34,211,238,0.14);">⚡ MONITORING</span>
             </div>
-            <p class="card-desc">Paste suspicious SMS, links, or text. Clipboard auto-scans when Auto is ON.</p>
+            <p class="card-desc">Paste suspicious SMS, links, or text. Auto-scans clipboard when enabled.</p>
 
             <div class="textarea-wrap">
                 <textarea id="inputText" placeholder="Paste suspicious text or URL here..." oninput="updateClearBtn()"></textarea>
@@ -558,10 +649,10 @@
             </div>
 
             <div class="samples-row">
-                <span class="samples-label">Samples</span>
-                <button type="button" class="chip danger" onclick="setSample('phish')">Bank Phishing</button>
-                <button type="button" class="chip warn" onclick="setSample('shortener')">Shortened URL</button>
-                <button type="button" class="chip safe" onclick="setSample('safe')">Safe Message</button>
+                <span class="samples-label">Quick Samples</span>
+                <button type="button" class="chip danger" onclick="setSample('phish')">🚨 Bank Phishing</button>
+                <button type="button" class="chip warn" onclick="setSample('shortener')">🔗 Shortened URL</button>
+                <button type="button" class="chip safe" onclick="setSample('safe')">✅ Safe Message</button>
             </div>
 
             <div class="action-row">
@@ -572,13 +663,31 @@
 
         <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-                <div class="card-head" style="padding-bottom:10px;border-bottom:1px solid var(--border);">
+                <div class="card-head" style="padding-bottom:10px;border-bottom:1px solid rgba(99,102,241,0.2);">
                     <span class="card-title">Threat Intelligence</span>
                     <span id="threatLevel" class="status-badge mono">STANDBY</span>
                 </div>
 
                 <div class="gauge-box">
                     <svg class="gauge-svg" viewBox="0 0 140 140">
+                        <defs>
+                            <linearGradient id="gradIdle" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#38bdf8"/>
+                                <stop offset="100%" stop-color="#a855f7"/>
+                            </linearGradient>
+                            <linearGradient id="gradSafe" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#10b981"/>
+                                <stop offset="100%" stop-color="#22d3ee"/>
+                            </linearGradient>
+                            <linearGradient id="gradWarn" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                            <linearGradient id="gradDanger" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#f43f5e"/>
+                                <stop offset="100%" stop-color="#ec4899"/>
+                            </linearGradient>
+                        </defs>
                         <circle class="gauge-bg" cx="70" cy="70" r="60"></circle>
                         <circle id="gaugeRing" class="gauge-fill" cx="70" cy="70" r="60"></circle>
                     </svg>
@@ -590,7 +699,7 @@
 
                 <div class="info-block">
                     <div class="info-block-label">Recommended Action</div>
-                    <div id="threatAction" style="font-size:13px;font-weight:500;color:#d4d4d8;">Ready for inspection.</div>
+                    <div id="threatAction" style="font-size:13px;font-weight:600;color:#e2e8f0;">Ready for inspection.</div>
                 </div>
 
                 <div class="info-block">
@@ -601,8 +710,8 @@
                 </div>
             </div>
 
-            <div class="mono" style="font-size:10px;color:var(--subtle);text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid var(--border);">
-                Audited to <span style="color:var(--muted);">sentinel.db</span>
+            <div class="mono" style="font-size:10px;color:var(--muted);text-align:center;margin-top:14px;padding-top:10px;border-top:1px solid rgba(99,102,241,0.2);">
+                Audited into <span style="color:#67e8f9;">sentinel.db</span>
             </div>
         </div>
     </section>
@@ -616,7 +725,7 @@
             </div>
             <div style="display:flex;gap:8px;">
                 <button type="button" class="btn-sm mono" onclick="fetchLogs()">↻ Refresh</button>
-                <button type="button" class="btn-sm danger mono" onclick="clearLogs()">Clear Logs</button>
+                <button type="button" class="btn-sm danger mono" onclick="clearLogs()">🗑 Clear</button>
             </div>
         </div>
 
@@ -644,15 +753,15 @@
 <div id="infoModal" onclick="if(event.target===this)closeInfo()">
     <div class="modal-box" onclick="event.stopPropagation()">
         <button type="button" class="modal-close" onclick="closeInfo()">✕</button>
-        <div id="modalIcon" class="metric-ico" style="width:42px;height:42px;font-size:20px;margin-bottom:12px;">⚡</div>
-        <h3 id="modalTitle" style="font-size:16px;font-weight:600;margin-bottom:8px;">Title</h3>
-        <p id="modalBody" style="font-size:13px;color:var(--muted);line-height:1.6;white-space:pre-line;">Body</p>
+        <div id="modalIcon" class="metric-ico" style="width:46px;height:46px;font-size:22px;margin-bottom:12px;background:linear-gradient(135deg,rgba(34,211,238,0.22),rgba(168,85,247,0.25));border:1px solid rgba(34,211,238,0.4);">⚡</div>
+        <h3 id="modalTitle" style="font-size:17px;font-weight:700;margin-bottom:8px;">Title</h3>
+        <p id="modalBody" style="font-size:13px;color:#cbd5e1;line-height:1.6;white-space:pre-line;">Body</p>
     </div>
 </div>
 
 <script>
 var autoOn = true;
-var lastClipboard = ""; // Alada variable jate edit/clear korle purono clipboard overwrite na kore
+var lastClipboard = "";
 
 var samples = {
     phish: "URGENT: Your State Bank KYC is expired. Update immediately at http://verify-sbi-portal.xyz to prevent card block.",
@@ -663,7 +772,7 @@ var samples = {
 var infoMap = {
     detection: { icon: "⚡", title: "Detection Logic", body: "Dual-layer engine:\n• Heuristic rules (urgency, banking terms, suspicious TLDs, shorteners)\n• ML classifier (TF-IDF + Naive Bayes)\n\nScore 0–100 → SAFE / SUSPICIOUS / CRITICAL THREAT" },
     scope: { icon: "🌐", title: "Target Scope", body: "Monitors:\n• SMS / text messages\n• URLs & shortened links\n• Clipboard (auto-scan when Auto is ON)" },
-    storage: { icon: "🗄️", title: "Storage Audit", body: "Every scan saved in local SQLite (sentinel.db).\n\nRefresh → view logs\nClear Logs → delete all records\n\nNo data leaves your machine." }
+    storage: { icon: "🗄️", title: "Storage Audit", body: "Every scan saved in local SQLite (sentinel.db).\n\nRefresh → view logs\nClear → delete all records\n\nNo data leaves your machine." }
 };
 
 function escapeHtml(str) {
@@ -698,37 +807,43 @@ function clearInput() {
     box.focus();
     updateClearBtn();
 
-    // Reset Threat Intelligence panel to standby
     document.getElementById("threatScore").textContent = "0";
     document.getElementById("threatLevel").textContent = "STANDBY";
     document.getElementById("threatLevel").style.cssText = "";
     document.getElementById("threatAction").textContent = "Ready for inspection.";
-    document.getElementById("threatAction").style.color = "#d4d4d8";
+    document.getElementById("threatAction").style.color = "#e2e8f0";
     document.getElementById("threatFlags").innerHTML = '<span style="font-size:11px;color:var(--subtle);">None detected</span>';
     var ring = document.getElementById("gaugeRing");
     ring.style.strokeDashoffset = 377;
-    ring.style.stroke = "var(--subtle)";
+    ring.style.stroke = "url(#gradIdle)";
 }
 
 function toggleAuto() {
     autoOn = !autoOn;
+    var btn = document.getElementById("autoDetectBtn");
     var dot = document.getElementById("autoDot");
     var label = document.getElementById("autoLabel");
     var badge = document.getElementById("monitorBadge");
     if (autoOn) {
+        btn.style.borderColor = "rgba(34,211,238,0.4)";
+        btn.style.background = "rgba(34,211,238,0.12)";
+        btn.style.color = "#67e8f9";
         dot.className = "dot pulse";
         label.textContent = "Auto: ON";
-        badge.textContent = "MONITORING";
-        badge.style.color = "#6ee7b7";
-        badge.style.borderColor = "rgba(16,185,129,0.3)";
-        badge.style.background = "rgba(16,185,129,0.08)";
+        badge.textContent = "⚡ MONITORING";
+        badge.style.color = "#67e8f9";
+        badge.style.borderColor = "rgba(34,211,238,0.4)";
+        badge.style.background = "rgba(34,211,238,0.14)";
     } else {
+        btn.style.borderColor = "rgba(148,163,184,0.3)";
+        btn.style.background = "rgba(30,41,59,0.6)";
+        btn.style.color = "#94a3b8";
         dot.className = "dot off";
         label.textContent = "Auto: OFF";
         badge.textContent = "PAUSED";
-        badge.style.color = "var(--muted)";
-        badge.style.borderColor = "var(--border)";
-        badge.style.background = "var(--surface-2)";
+        badge.style.color = "#94a3b8";
+        badge.style.borderColor = "rgba(148,163,184,0.3)";
+        badge.style.background = "rgba(30,41,59,0.7)";
     }
 }
 
@@ -766,15 +881,15 @@ async function fetchLogs() {
         }
         body.innerHTML = logs.map(function(l) {
             var style = l.level === "CRITICAL THREAT"
-                ? "background:rgba(239,68,68,0.12);color:#fca5a5;border:1px solid rgba(239,68,68,0.35)"
+                ? "background:rgba(244,63,94,0.16);color:#fda4af;border:1px solid rgba(244,63,94,0.45)"
                 : l.level === "SUSPICIOUS"
-                ? "background:rgba(245,158,11,0.12);color:#fcd34d;border:1px solid rgba(245,158,11,0.35)"
-                : "background:rgba(16,185,129,0.12);color:#6ee7b7;border:1px solid rgba(16,185,129,0.35)";
+                ? "background:rgba(245,158,11,0.16);color:#fcd34d;border:1px solid rgba(245,158,11,0.45)"
+                : "background:rgba(16,185,129,0.16);color:#6ee7b7;border:1px solid rgba(16,185,129,0.45)";
             return '<tr>' +
                 '<td class="mono" style="color:var(--muted);white-space:nowrap;font-size:11px;">' + escapeHtml(l.time) + '</td>' +
-                '<td class="mono" style="color:var(--text);max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(l.text) + '</td>' +
-                '<td class="mono" style="font-weight:700;">' + escapeHtml(l.score) + '</td>' +
-                '<td><span class="mono" style="padding:3px 8px;border-radius:6px;font-size:10px;font-weight:600;white-space:nowrap;' + style + '">' + escapeHtml(l.level) + '</span></td>' +
+                '<td class="mono" style="color:#f1f5f9;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + escapeHtml(l.text) + '</td>' +
+                '<td class="mono" style="font-weight:700;color:#fff;">' + escapeHtml(l.score) + '</td>' +
+                '<td><span class="mono" style="padding:3px 9px;border-radius:6px;font-size:10px;font-weight:700;white-space:nowrap;' + style + '">' + escapeHtml(l.level) + '</span></td>' +
                 '</tr>';
         }).join("");
     } catch (e) { console.error(e); }
@@ -810,7 +925,6 @@ async function runScan() {
         document.getElementById("threatLevel").textContent = data.level;
         document.getElementById("threatAction").textContent = data.action;
 
-        // Animate circular gauge (circumference = 2 * PI * 60 ≈ 377)
         var ring = document.getElementById("gaugeRing");
         ring.style.strokeDashoffset = 377 - (377 * score) / 100;
 
@@ -818,16 +932,16 @@ async function runScan() {
         var act = document.getElementById("threatAction");
 
         if (data.color === "red") {
-            ring.style.stroke = "#ef4444";
-            lvl.style.cssText = "color:#fca5a5;border-color:rgba(239,68,68,0.4);background:rgba(239,68,68,0.14);";
-            act.style.color = "#fca5a5";
+            ring.style.stroke = "url(#gradDanger)";
+            lvl.style.cssText = "color:#fda4af;border-color:rgba(244,63,94,0.45);background:rgba(244,63,94,0.18);";
+            act.style.color = "#fda4af";
         } else if (data.color === "yellow") {
-            ring.style.stroke = "#f59e0b";
-            lvl.style.cssText = "color:#fcd34d;border-color:rgba(245,158,11,0.4);background:rgba(245,158,11,0.14);";
+            ring.style.stroke = "url(#gradWarn)";
+            lvl.style.cssText = "color:#fcd34d;border-color:rgba(245,158,11,0.45);background:rgba(245,158,11,0.18);";
             act.style.color = "#fcd34d";
         } else {
-            ring.style.stroke = "#10b981";
-            lvl.style.cssText = "color:#6ee7b7;border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.14);";
+            ring.style.stroke = "url(#gradSafe)";
+            lvl.style.cssText = "color:#6ee7b7;border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.18);";
             act.style.color = "#6ee7b7";
         }
 
